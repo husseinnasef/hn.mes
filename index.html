@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hussein Nasef | The Creative Authority</title>
+    
+    <meta name="description" content="Official Portfolio of Hussein Nasef. Master of SEO, Narrative Engineering, and Fine Arts.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&family=Poppins:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root { --red: #ff0011; --glow: 0 0 25px #ff0011; }
+        body { background: #000; color: #fff; font-family: 'Cairo', sans-serif; margin: 0; overflow-x: hidden; }
+        
+        /* انميشن الأيقونات المودرن */
+        @keyframes rotate3D {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #200000 0%, #000 100%);
+        }
+
+        .name-en { font-family: 'Poppins'; font-size: clamp(3rem, 10vw, 6rem); text-transform: uppercase; line-height: 0.8; color: #fff; }
+        .name-ar { font-size: clamp(2rem, 8vw, 3.5rem); color: var(--red); text-shadow: var(--glow); }
+
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; padding: 100px 20px; max-width: 1200px; margin: auto; }
+        
+        .card {
+            background: #0a0a0a;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #1a1a1a;
+            text-align: center;
+            transition: 0.4s;
+        }
+        .card:hover { border-color: var(--red); transform: translateY(-10px); box-shadow: var(--glow); }
+        
+        /* الأيقونة اللي بتلف */
+        .card i { font-size: 50px; color: var(--red); margin-bottom: 20px; animation: rotate3D 5s linear infinite; }
+        
+        .footer { text-align: center; padding: 40px; color: #444; font-family: 'Poppins'; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="name-en">Hussein Nasef</div>
+    <div class="name-ar">حسين ناصف</div>
+</header>
+
+<div class="services">
+    <div class="card"><i class="fas fa-eye"></i><h3>SEO Dominance</h3><p>السيطرة على خوارزميات جوجل العالمية.</p></div>
+    <div class="card"><i class="fas fa-scroll"></i><h3>Scriptwriting</h3><p>هندسة السرد القصصي والسيناريو.</p></div>
+    <div class="card"><i class="fas fa-hammer"></i><h3>Artisan</h3><p>إبداع يدوي ونحت بمقاييس عالمية.</p></div>
+</div>
+
+<footer class="footer">
+    Hussein Nasef Original Creation 2026 ©
+</footer>
+
+</body>
+</html>
