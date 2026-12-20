@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://husseinnasef.hn-mes.com/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://husseinnasef.hn-mes.com/</loc></url>
+  <url><loc>https://husseinnasef.hn-mes.com/about.html</loc></url>
+  <url><loc>https://husseinnasef.hn-mes.com/fields.html</loc></url>
+  <url><loc>https://husseinnasef.hn-mes.com/work.html</loc></url>
+  <url><loc>https://husseinnasef.hn-mes.com/process.html</loc></url>
+  <url><loc>https://husseinnasef.hn-mes.com/writing.html</loc></url>
+  <url><loc>https://husseinnasef.hn-mes.com/contact.html</loc></url>
 </urlset>
