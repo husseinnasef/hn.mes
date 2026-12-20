@@ -11,19 +11,19 @@
   const setMotion=()=>{root.dataset.motion=paused?'paused':pref.matches||tiny?'gentle':'full';controls.pause.setAttribute('aria-pressed',String(paused));};
   setMotion();pref.addEventListener?.('change',setMotion);
   controls.pause.addEventListener('click',()=>{paused=!paused;put('hn-motion-paused',paused?'1':'0');setMotion();});
-  const copy=[...document.querySelectorAll('[data-ar][data-en]')];
+  const copy=[];
   const label={ar:{menu:'القائمة',theme:'تبديل الوضع الفاتح والغامق',wa:'واتساب',name:'حسين ناصف، الرئيسية'},en:{menu:'Menu',theme:'Switch light and dark mode',wa:'WhatsApp',name:'Hussein Nasef, home'}};
   function apply(){
-    root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';root.dataset.theme=theme;
+    root.dataset.theme=theme;
     copy.forEach(el=>{el.textContent=el.dataset[lang];});
-    controls.lang.textContent=lang==='ar'?'EN':'ع';controls.lang.setAttribute('aria-label',lang==='ar'?'Switch to English':'العربية');
+    if(controls.lang){controls.lang.textContent=lang==='ar'?'EN':'ع';}
     controls.theme.setAttribute('aria-label',label[lang].theme);controls.theme.setAttribute('aria-pressed',String(theme==='light'));
     controls.menu.setAttribute('aria-label',label[lang].menu);
     document.querySelector('.ctrl--wa').setAttribute('aria-label',label[lang].wa);
     document.querySelector('.brand').setAttribute('aria-label',label[lang].name);
     put('hn-lang',lang);put('hn-theme',theme);
   }
-  controls.lang.addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';apply();});
+  if(controls.lang)controls.lang.addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';apply();});
   controls.theme.addEventListener('click',()=>{theme=theme==='light'?'dark':'light';apply();});
   apply();
   const drawer=document.getElementById('drawer');
@@ -246,4 +246,27 @@
   });
   var taps=0, brand=D.querySelector('.brand');
   if(brand) brand.addEventListener('click',function(){ taps++; if(taps>=5)reveal(); });
+})();
+
+/* ===== languages ===== */
+(function(){
+  var sel=document.getElementById('langSelect'); if(!sel)return;
+  var langs=['ar','arz','en','fr','ja','ko'];
+  function apply(l){
+    if(langs.indexOf(l)<0)l='ar';
+    var root=document.documentElement;
+    root.setAttribute('lang',l);
+    root.setAttribute('dir',(l==='ar'||l==='arz')?'rtl':'ltr');
+    var els=document.querySelectorAll('[data-ar]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      var v=el.getAttribute('data-'+l)||el.getAttribute('data-en')||el.getAttribute('data-ar');
+      if(v)el.textContent=v;
+    }
+    try{localStorage.setItem('hn_lang',l);}catch(e){}
+    sel.value=l;
+  }
+  sel.addEventListener('change',function(){apply(sel.value);});
+  var saved=null; try{saved=localStorage.getItem('hn_lang');}catch(e){}
+  if(saved&&saved!=='ar')apply(saved); else sel.value='ar';
 })();
