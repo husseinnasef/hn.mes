@@ -13,7 +13,7 @@
 <meta property="og:title" content="حسين ناصف — سيو، سرد، هوية، فن">
 <meta property="og:description" content="ببني حضور بيبان من أول نظرة، وبيفضل في الدماغ بعدها.">
 <meta property="og:url" content="https://husseinnasef.hn-mes.com/">
-<meta property="og:image" content="https://husseinnasef.hn-mes.com/og.jpg?v=3">
+<meta property="og:image" content="https://husseinnasef.hn-mes.com/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_EG">
@@ -21,15 +21,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="حسين ناصف — سيو، سرد، هوية، فن">
 <meta name="twitter:description" content="ببني حضور بيبان من أول نظرة، وبيفضل في الدماغ بعدها.">
-<meta name="twitter:image" content="https://husseinnasef.hn-mes.com/og.jpg?v=3">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="favicon.svg?v=3">
+<meta name="twitter:image" content="https://husseinnasef.hn-mes.com/og.jpg?v=4">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Anton&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Reem+Kufi:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hn-hero.webp?v=3">
+<link rel="preload" as="image" href="hn-hero.webp?v=4">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Hussein Nasef","alternateName":"حسين ناصف","url":"https://husseinnasef.hn-mes.com/","image":"https://husseinnasef.hn-mes.com/hn-portrait.jpg?v=3","jobTitle":"Digital Empire Architect","description":"SEO, narrative engineering, visual identity and fine art.","knowsAbout":["Search engine optimization","Scriptwriting","Brand identity","Sculpture"],"sameAs":["https://facebook.com/husseinnasef","https://tiktok.com/@husseinnasef","https://youtube.com/@HUSSEINNASEF"],"telephone":"+201270193544"}
+{"@context":"https://schema.org","@type":"Person","name":"Hussein Nasef","alternateName":"حسين ناصف","url":"https://husseinnasef.hn-mes.com/","image":"https://husseinnasef.hn-mes.com/hn-portrait.jpg?v=4","jobTitle":"Digital Empire Architect","description":"SEO, narrative engineering, visual identity and fine art.","knowsAbout":["Search engine optimization","Scriptwriting","Brand identity","Sculpture"],"sameAs":["https://facebook.com/husseinnasef","https://tiktok.com/@husseinnasef","https://youtube.com/@HUSSEINNASEF"],"telephone":"+201270193544"}
 </script>
 <style>
 :root{
@@ -493,6 +493,78 @@ html[data-theme="light"] .tile__word{color:rgba(10,10,11,.10)}
   .tile,.tile__in,.mag{transform:none!important; transition:none}
   .tick__row{animation:none}
 }
+
+/* ========== v4 ========== */
+.hero__media{
+  -webkit-mask-image:linear-gradient(to left, transparent 0%, #000 22%),linear-gradient(to top, transparent 0%, #000 15%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to left, transparent 0%, #000 22%),linear-gradient(to top, transparent 0%, #000 15%);
+  mask-composite:intersect}
+html[dir="ltr"] .hero__media{
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 22%),linear-gradient(to top, transparent 0%, #000 15%);
+  mask-image:linear-gradient(to right, transparent 0%, #000 22%),linear-gradient(to top, transparent 0%, #000 15%)}
+.hero__media::before{background:none}
+.hero__scrim{background:none}
+html[dir="ltr"] .hero__scrim{background:none}
+html[data-theme="light"] .hero__scrim,html[data-theme="light"][dir="ltr"] .hero__scrim{background:none}
+html[data-theme="light"] .hero__media::before{background:none}
+html[data-theme="light"] .hero__media{
+  -webkit-mask-image:linear-gradient(to top, transparent 0%, #000 7%);
+  mask-image:linear-gradient(to top, transparent 0%, #000 7%);
+  -webkit-mask-composite:source-in; mask-composite:intersect}
+html[data-theme="light"] .hero__media img{filter:contrast(1.08) saturate(.92) brightness(.96)}
+
+.spot{z-index:89; background:radial-gradient(680px 680px at var(--mx,50%) var(--my,38%), rgba(255,31,48,.34), rgba(255,31,48,.11) 40%, transparent 72%)}
+.spot::after{content:""; position:absolute; inset:0;
+  background:radial-gradient(210px 210px at var(--mx,50%) var(--my,38%), rgba(255,96,104,.36), transparent 70%)}
+html[data-theme="light"] .spot{background:radial-gradient(620px 620px at var(--mx,50%) var(--my,38%), rgba(220,13,28,.22), rgba(220,13,28,.07) 45%, transparent 72%)}
+html[data-theme="light"] .spot::after{background:radial-gradient(190px 190px at var(--mx,50%) var(--my,38%), rgba(220,13,28,.22), transparent 70%)}
+
+.badge{position:absolute; z-index:6; inset-block-start:clamp(84px,12vh,134px); inset-inline-end:clamp(12px,3.4vw,58px);
+  width:clamp(104px,9vw,148px); aspect-ratio:1; display:grid; place-items:center; pointer-events:none;
+  border-radius:50%; background:rgba(6,6,7,.44); border:1px solid rgba(243,239,231,.16);
+  backdrop-filter:blur(8px) saturate(1.2); box-shadow:0 26px 70px -34px rgba(0,0,0,.95)}
+.badge::before{content:""; position:absolute; inset:-1px; border-radius:50%;
+  background:conic-gradient(from 0deg, transparent 0 62%, rgba(255,31,48,.15) 70%, #ff1f30 84%, rgba(255,31,48,.15) 92%, transparent 97%);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+  animation:badgeSpin 5.5s linear infinite}
+.badge span{font-family:var(--ff-mono); font-size:clamp(8px,.62vw,9.5px); letter-spacing:.3em; line-height:1.9;
+  text-align:center; color:rgba(243,239,231,.9); text-transform:uppercase; text-indent:.3em}
+html[data-theme="light"] .badge{background:rgba(242,238,229,.66); border-color:rgba(10,10,11,.16); box-shadow:0 26px 70px -40px rgba(10,10,11,.45)}
+html[data-theme="light"] .badge span{color:rgba(10,10,11,.8)}
+@keyframes badgeSpin{to{transform:rotate(360deg)}}
+
+.hero__sweep{position:absolute; inset:0; z-index:3; pointer-events:none;
+  background:linear-gradient(102deg, transparent 40%, rgba(255,255,255,.15) 49%, rgba(255,64,74,.12) 55%, transparent 64%);
+  transform:translateX(-130%); animation:sweepLight 12s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes sweepLight{0%,58%{transform:translateX(-130%)}86%,100%{transform:translateX(130%)}}
+
+.hero__inner{transform:perspective(1500px) rotateY(calc(var(--hx,0)*3deg)) rotateX(calc(var(--hy,0)*-2.2deg));
+  transform-origin:50% 58%; transition:transform .7s var(--ease); will-change:transform}
+
+.btn--wa{background:#25d366; color:#05301a; border-color:#25d366; box-shadow:0 24px 60px -26px rgba(37,211,102,.85)}
+.btn--wa::before{background:#1faa54}
+.btn--wa:hover{color:#04220f}
+.btn--wa svg{fill:currentColor; stroke:none; width:19px; height:19px}
+.btn--wa:hover svg{transform:rotate(-12deg) scale(1.06)}
+
+.pil__ic{filter:drop-shadow(0 0 10px rgba(255,31,48,.26)); transition:filter .5s}
+.pil__row:hover .pil__ic{filter:drop-shadow(0 0 18px rgba(255,31,48,.55))}
+.pil__ic svg *{stroke-dasharray:300; animation:iconDraw 4.4s cubic-bezier(.5,0,.5,1) infinite}
+.pil__row:nth-child(1) .pil__ic svg{animation:iconFloat 4.6s ease-in-out infinite}
+.pil__row:nth-child(2) .pil__ic svg *{animation-duration:5.6s}
+.pil__row:nth-child(3) .pil__ic svg{animation:iconSpin 18s linear infinite}
+.pil__row:nth-child(4) .pil__ic svg *{animation-duration:3.2s}
+@keyframes iconDraw{0%{stroke-dashoffset:300}52%,100%{stroke-dashoffset:0}}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes iconSpin{to{transform:rotate(360deg)}}
+
+@media (max-width:720px){.badge{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .badge::before,.hero__sweep,.pil__ic svg,.pil__ic svg *{animation:none!important}
+  .hero__inner{transform:none}
+}
 </style>
 </head>
 <body>
@@ -539,7 +611,7 @@ html[data-theme="light"] .tile__word{color:rgba(10,10,11,.10)}
     <a href="#contact"><small>06</small><span data-ar="تواصل" data-en="Contact">تواصل</span></a>
   </div>
   <div class="menu__r">
-    <div class="menu__pic"><img src="hn-hero.webp" alt="" width="1100" height="1410" loading="lazy"><b>HUSSEIN NASEF · 2026</b></div>
+    <div class="menu__pic"><img src="hn-hero.webp" alt="" width="1100" height="1410" loading="lazy"><b>HUSSEIN NASEF</b></div>
     <h4 data-ar="قنوات مباشرة" data-en="Direct channels">قنوات مباشرة</h4>
     <div class="menu__socials">
       <a href="https://wa.me/201270193544" target="_blank" rel="noopener"><span data-ar="واتساب" data-en="WhatsApp">واتساب</span><span dir="ltr">+20 127 019 3544</span></a>
@@ -553,14 +625,16 @@ html[data-theme="light"] .tile__word{color:rgba(10,10,11,.10)}
 <main id="top">
   <section class="hero">
     <div class="hero__media">
-      <img src="hn-hero.webp?v=3" width="1100" height="1410" alt="حسين ناصف" fetchpriority="high" decoding="async">
+      <img src="hn-hero.webp?v=4" width="1100" height="1410" alt="حسين ناصف" fetchpriority="high" decoding="async">
       <div class="hero__pulse"></div>
+      <div class="hero__sweep" aria-hidden="true"></div>
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__beam" aria-hidden="true"></div>
-    <div class="hero__rail" aria-hidden="true">PORTFOLIO · HN · 2026</div>
+    <div class="badge" aria-hidden="true"><span>HUSSEIN<br>NASEF</span></div>
+    <div class="hero__rail" aria-hidden="true">PORTFOLIO · HN</div>
     <div class="hero__inner">
-      <div class="kicker"><i></i><span data-ar="حسين ناصف · ملف شخصي · ٢٠٢٦" data-en="Hussein Nasef · personal file · 2026">حسين ناصف · ملف شخصي · ٢٠٢٦</span></div>
+      <div class="kicker"><i></i><span data-ar="حسين ناصف · ملف شخصي" data-en="Hussein Nasef · personal file">حسين ناصف · ملف شخصي</span></div>
       <h1 class="hero__name">
         <span class="ln"><span data-ar="حسين" data-en="HUSSEIN">حسين</span></span>
         <span class="ln"><span class="accent" data-ar="ناصف" data-en="NASEF">ناصف</span></span>
@@ -568,9 +642,9 @@ html[data-theme="light"] .tile__word{color:rgba(10,10,11,.10)}
       <div class="hero__meta">
         <p class="hero__lead" data-ar="ببني حضور بيبان من أول نظرة، وبيفضل في الدماغ بعدها. <b>سيو، سرد، هوية، فن</b> — أربع أدوات في إيد واحدة." data-en="I build presence you notice instantly, and remember after. <b>SEO, story, identity, craft</b> — four tools in one hand.">ببني حضور بيبان من أول نظرة، وبيفضل في الدماغ بعدها. <b>سيو، سرد، هوية، فن</b> — أربع أدوات في إيد واحدة.</p>
         <div class="hero__actions">
-          <a class="btn btn--fill" href="https://wa.me/201270193544" target="_blank" rel="noopener">
+          <a class="btn btn--fill btn--wa" href="https://wa.me/201270193544" target="_blank" rel="noopener">
+            <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.3-.5-.4z"/></svg>
             <span data-ar="كلّمني على واتساب" data-en="Talk on WhatsApp">كلّمني على واتساب</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           </a>
           <a class="btn btn--ghost" href="#work"><span data-ar="شوف الشغل" data-en="See the work">شوف الشغل</span></a>
         </div>
@@ -775,9 +849,9 @@ html[data-theme="light"] .tile__word{color:rgba(10,10,11,.10)}
         <p data-ar="بيفتح واتساب ورسالتك جاهزة" data-en="Opens WhatsApp with your message ready">بيفتح واتساب ورسالتك جاهزة</p>
         <div class="field"><label for="fname" data-ar="الاسم" data-en="Name">الاسم</label><input id="fname" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fmsg" data-ar="الرسالة" data-en="Message">الرسالة</label><textarea id="fmsg" name="msg" required></textarea></div>
-        <button class="btn btn--fill" type="submit">
+        <button class="btn btn--fill btn--wa" type="submit">
+          <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.3-.5-.4z"/></svg>
           <span data-ar="افتح واتساب" data-en="Open WhatsApp">افتح واتساب</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
         </button>
         <p class="form__hint" data-ar="مفيش وسيط — بتروحله على طول" data-en="No middleman — it goes straight to him">مفيش وسيط — بتروحله على طول</p>
       </form>
@@ -793,7 +867,7 @@ html[data-theme="light"] .tile__word{color:rgba(10,10,11,.10)}
         <path d="M11 12v16M11 20h8M19 12v16" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/>
         <path d="M25 28V12l7 16V12" stroke="#ff1f30" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="round"/>
       </svg>
-      <small>HUSSEIN NASEF · ORIGINAL CREATION · <span id="yr">2026</span></small>
+      <small>HUSSEIN NASEF · ORIGINAL CREATION</small>
     </div>
     <div class="foot__links">
       <a href="#top" data-ar="أعلى" data-en="Top">أعلى</a>
@@ -1008,7 +1082,16 @@ html[data-theme="light"] .tile__word{color:rgba(10,10,11,.10)}
     },{passive:true});
   }
 
-  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* v4: hero pointer tilt */
+  var hInner=document.querySelector('.hero__inner');
+  if(hInner && fine && !reduce){
+    window.addEventListener('mousemove',function(e){
+      var hx=(e.clientX/window.innerWidth-.5)*2, hy=(e.clientY/window.innerHeight-.5)*2;
+      hInner.style.setProperty('--hx',hx.toFixed(3));
+      hInner.style.setProperty('--hy',hy.toFixed(3));
+    },{passive:true});
+  }
 })();
 </script>
 </body>
