@@ -93,7 +93,7 @@ html[lang="ar"] .ticker{letter-spacing:0;font-size:12px}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;inset-inline:0;top:34px;z-index:60}
+.nav{position:fixed;inset-inline:0;top:34px;z-index:70}
 .navbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;height:74px;padding-inline:var(--pad);background:color-mix(in srgb,var(--ink) 80%,transparent);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--line);transition:height .35s var(--ease)}
 .nav.stuck .navbar{height:60px}
 .nav__links,.nav__act{display:flex;align-items:center;gap:4px}
@@ -114,8 +114,11 @@ html[data-theme="light"] .pill:hover{background:rgba(0,0,0,.04)}
 .btn__arrow{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px}
 .progress{position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:0;background:var(--red);z-index:2}
 .burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);place-items:center}
-.burger span{display:block;width:16px;height:1.5px;background:currentColor;position:relative}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;position:relative;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor;transition:transform .3s var(--ease),top .3s var(--ease)}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
 .burger span::before{top:-5px}.burger span::after{top:5px}
 .sheet{position:fixed;inset:0;z-index:65;background:var(--ink);padding:128px var(--pad) 40px;display:grid;align-content:start;gap:6px;transform:translateY(-102%);transition:transform .5s var(--ease);visibility:hidden}
 .sheet.open{transform:none;visibility:visible}
@@ -778,6 +781,11 @@ html[lang="ar"] .foot__base{letter-spacing:0;font-size:12.5px}
       a.addEventListener('click',function(){
         sheet.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow='';
       });
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&sheet.classList.contains('open')){
+        sheet.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow='';
+      }
     });
   }
 
