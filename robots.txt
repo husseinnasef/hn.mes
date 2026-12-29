@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://husseinnasef.hn-mes.com/sitemap.xml
+Sitemap: https://husseinnasef.pages.dev/sitemap.xml
