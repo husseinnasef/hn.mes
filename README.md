@@ -1,51 +1,40 @@
-# HUSSEIN NASEF — Portfolio Website
+# HUSSEIN NASEF — Portfolio (v2)
 
-A complete, original, immersive static portfolio in black, red and white.
-No dependencies, no CDNs, no web fonts, no external images — it works fully offline.
+A minimal, immersive one-page portfolio in strict black, red and white:
+giant ornate serif name, a faceted red shard emblem on a fixed canvas that
+scales past the camera as you scroll, a text-only Selected Work list with
+full-screen case overlays, a giant capabilities headline, an about column,
+and a socials footer. All code is original; no external dependencies.
 
 ## Open it
-Double-click `index.html`, or serve the folder:
 
-```bash
-cd hussein-nasef-website
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
-
-## Deploy it (free options)
-Upload the whole folder (or the ZIP contents) to any static host:
-- **Netlify / Vercel / Cloudflare Pages** — drag-and-drop the folder or ZIP.
-- **GitHub Pages** — push the files to a repo and enable Pages on the branch.
-- Any shared hosting — upload via FTP into `public_html`.
-
-No build step is required.
-
-## Edit your information
-All content lives in three plain files:
-
-| File | What to edit |
-|---|---|
-| `index.html` | Name, tagline, disciplines, tools, phone, links |
-| `styles.css` | Colors (top `:root` variables: `--red`, `--black`, `--white`), spacing, type sizes |
-| `script.js` | Preloader speed, particle count/colors, cursor, horizontal showcase, counters |
-
-Quick edits:
-- **Phone:** search `+201270193544` in `index.html` (3 places: nav, contact link, display text).
-- **Profile link:** search `about.me/husseinnasef`.
-- **Accent color:** change `--red` / `--red2` in `styles.css`.
-- **Discipline cards / showcase panels:** copy an existing `<article class="card">` or `<article class="panel">` block in `index.html` and change the text.
-
-## Features
-Preloader with percentage + name reveal · huge outlined typography · animated
-canvas particle stage (red/white, mouse-reactive) · custom cursor that grows on
-interactive elements (desktop) · scroll progress bar · parallax orbs · marquee
-bands · IntersectionObserver reveals · discipline cards with hover tilt + red
-sweep · horizontal showcase driven by vertical scroll (also draggable) ·
-animated counters · sticky nav with phone CTA · giant footer contact ·
-fully responsive · keyboard focus states · `prefers-reduced-motion` respected.
+Unzip, then open `index.html` in any modern browser. It works fully offline —
+no CDNs, web fonts, images or build step. To publish, upload the folder to
+any static host (Netlify, Vercel, GitHub Pages, shared hosting) as-is.
 
 ## Files
-- `index.html` — page structure & content
-- `styles.css` — all styling/animation
-- `script.js` — all interaction
-- `README.md` — this file
+
+- `index.html` — structure and copy (hero, work list, capabilities, about, footer)
+- `styles.css` — all styling: black/red/white, display-serif type, hidden scrollbar,
+  preloader spinner, overlay and responsive/reduced-motion rules
+- `script.js` — preloader timing, the 13 case studies (data + overlay, Esc/focus trap),
+  and the canvas shard emblem with scroll-driven scale/alpha and pointer parallax
+
+## Edit your info
+
+- Phone / profile links: search `+201270193544` and `about.me/husseinnasef`
+  in `index.html` and `script.js` (the `CONTACT` constant) and replace.
+- Work rows: edit the list in `index.html`; keep each `data-case` index matched
+  to the same entry in the `CASES` array in `script.js`, where titles,
+  descriptions, discipline/craft/tools and panel words live.
+- Bio and about copy: plain text in `index.html`.
+- Colors: the `--red`, `--white` and `--black` variables at the top of `styles.css`.
+- Emblem feel: shard shapes in `SHARDS`, scroll keyframes in `measure()`
+  (scale/alpha per section), and rotation speed in `draw()` — all in `script.js`.
+
+## Notes
+
+- Respects `prefers-reduced-motion`: static emblem, no camera zoom.
+- Canvas pauses while a case overlay is open or the tab is hidden, and caps
+  devicePixelRatio for performance.
+- Keyboard: Tab through work rows, Enter to open, Esc to close.

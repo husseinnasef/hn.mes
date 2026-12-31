@@ -1,159 +1,341 @@
-(function () {
-  "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById("year").textContent = new Date().getFullYear();
+"use strict";
+/* HUSSEIN NASEF — original code. Black / red / white. */
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
 
-  /* ---------- Preloader ---------- */
-  var pre = document.getElementById("preloader"),
-      fill = document.getElementById("preFill"),
-      pct = document.getElementById("prePct"),
-      start = null, DURATION = reduced ? 60 : 1300;
-  function tickPre(ts) {
-    if (!start) start = ts;
-    var p = Math.min(1, (ts - start) / DURATION);
-    var eased = 1 - Math.pow(1 - p, 3);
-    fill.style.width = (eased * 100) + "%";
-    pct.textContent = Math.round(eased * 100) + "%";
-    if (p < 1) requestAnimationFrame(tickPre);
-    else setTimeout(function () {
-      pre.classList.add("done");
-      document.body.classList.add("loaded");
-      document.querySelectorAll(".hero .reveal").forEach(function (el) { el.classList.add("in"); });
-    }, reduced ? 0 : 220);
-  }
-  requestAnimationFrame(tickPre);
+/* ---------------- Preloader (never holds the user) ---------------- */
+const preloader = document.getElementById("preloader");
+setTimeout(() => {
+  preloader.classList.add("done");
+  setTimeout(() => preloader.remove(), 800);
+}, REDUCED ? 60 : 820);
 
-  /* ---------- Canvas particle stage ---------- */
-  var canvas = document.getElementById("stage"), ctx = canvas.getContext("2d");
-  var W = 0, H = 0, particles = [], mouse = { x: -9999, y: -9999 };
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = reduced ? 0 : Math.min(130, Math.floor(W * H / 16000));
-    particles = [];
-    for (var i = 0; i < count; i++) particles.push({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
-      r: Math.random() * 1.9 + .4, red: Math.random() < .42
-    });
-  }
-  resize(); window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  (function draw() {
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < particles.length; i++) {
-      var p = particles[i];
-      var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-      if (d2 < 18000) { var f = (18000 - d2) / 18000 * .9; p.vx += dx / (Math.sqrt(d2) + 1) * f * .12; p.vy += dy / (Math.sqrt(d2) + 1) * f * .12; }
-      p.vx *= .985; p.vy *= .985;
-      if (Math.abs(p.vx) < .05) p.vx += (Math.random() - .5) * .02;
-      if (Math.abs(p.vy) < .05) p.vy += (Math.random() - .5) * .02;
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
-      if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-      ctx.fillStyle = p.red ? "rgba(255,42,31,.85)" : "rgba(255,255,255,.55)";
-      ctx.fill();
-      for (var j = i + 1; j < particles.length; j++) {
-        var q = particles[j], lx = p.x - q.x, ly = p.y - q.y, ld = lx * lx + ly * ly;
-        if (ld < 11000) {
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = "rgba(225,6,0," + (0.16 * (1 - ld / 11000)) + ")";
-          ctx.lineWidth = 1; ctx.stroke();
-        }
-      }
+/* ---------------- Case data ---------------- */
+const REGION = "Egypt, GCC, MENA";
+const CONTACT = "+201270193544";
+const CASES = [
+  { title:"Feature Films & Drama", word:"Cinema", discipline:"Scriptwriting", craft:"Feature films, drama series, plays", tools:"Story structure, dialogue, AI prompt engineering",
+    desc:"Cinematic and literary scriptwriting for feature films, drama series and plays — immersive universes built for the screen, where every scene carries a heartbeat and every line earns its place." },
+  { title:"Novels & Short Stories", word:"Narrative", discipline:"Narrative Engineering", craft:"Novels, short stories, world-building", tools:"Long-form structure, character arcs, semantic indexing",
+    desc:"Elite master storytelling in long form: novels and short stories engineered as living worlds, drafted like digital DNA so the legacy keeps beating long after the last page." },
+  { title:"Ads & TV Commercials", word:"Copy", discipline:"Strategic Copywriting", craft:"Ads, TV commercials, ghostwriting", tools:"Conversion copy, brand voice, market research",
+    desc:"High-conversion advertising and television copy, plus ghostwriting for market-leading brands — precision language designed to stop the scroll, hold the room and move people to act." },
+  { title:"Reels, TikTok & YouTube", word:"Viral", discipline:"Viral Content", craft:"Reels, TikTok, YouTube scripts", tools:"Hook engineering, semantic indexing, platform analytics",
+    desc:"Precision-engineered scripts for Reels, TikTok and YouTube, optimized with advanced semantic indexing so short-form stories travel further, faster, on every platform." },
+  { title:"Poetry & Songwriting", word:"Poetic", discipline:"The Poetic Pulse", craft:"Classical poetry, professional songwriting", tools:"Meter, imagery, lyrical structure",
+    desc:"Classical poetry and professional songwriting where every syllable carries authority — the poetic pulse running underneath the strategy, the brand and the film." },
+  { title:"Brand Identity Systems", word:"Identity", discipline:"Visual Authority", craft:"Brand guidelines, naming, taglines", tools:"Adobe Illustrator, Photoshop, identity systems",
+    desc:"Holistic branding for market dominance: identity systems, brand guidelines, naming and taglines that articulate your why and define the soul of the brand." },
+  { title:"Logo Architecture", word:"Logo", discipline:"Visual Authority", craft:"Minimalist, 3D and vector logos", tools:"Adobe Illustrator, Cinema 4D, vector design",
+    desc:"Professional logo architecture — minimalist, 3D and vector marks built like structures, not decorations, designed to hold their authority at any size, anywhere." },
+  { title:"Billboards & Packaging", word:"Outdoor", discipline:"Visual Authority", craft:"Billboards, signage, packaging, print", tools:"Adobe Photoshop, Illustrator, large-format design",
+    desc:"High-impact visuals for brochures, catalogs and bespoke packaging, and large-format billboards and signage engineered to command attention from across the street." },
+  { title:"Oil, Watercolor & Graphite", word:"Fine Art", discipline:"Analog Artistry", craft:"Oil painting, watercolor, graphite illustration", tools:"Oil, watercolor, graphite, wood",
+    desc:"Fine art executed by hand — oil painting, watercolors and high-fidelity graphite and wood illustration. The soul remains in the hand, bridging traditional art and modern luxury." },
+  { title:"Clay & Ceramic Sculpture", word:"Sculpture", discipline:"Analog Artistry", craft:"Ceramic and clay sculpture, medals, collectibles", tools:"Ceramic paste, clay, hand-molding",
+    desc:"Hand-molded legacies in ceramic paste and clay — statues, artisan sculptures, high-detail medals and physical brand tokens for a tactile connection no screen can fake." },
+  { title:"Photography & Color Grading", word:"Lens", discipline:"The Cinematic Lens", craft:"Photography, cinematic color grading", tools:"DaVinci Resolve, Adobe Photoshop, Lightroom workflow",
+    desc:"Documenting the symmetry of architecture, the power of nature and wildlife through a professional lens, finished with cinematic color grading that turns stillness into story." },
+  { title:"Video Editing & 3D Motion", word:"Motion", discipline:"Post-Production", craft:"Video editing, VFX, 3D motion graphics, voice acting", tools:"Adobe Premiere Pro, After Effects, Cinema 4D, DaVinci Resolve",
+    desc:"Post-production from first cut to final export: video editing, VFX, 3D motion graphics, storyboarding, creative direction and voice performance — flawless journey, frame by frame." },
+  { title:"SEO & Paid Media", word:"Growth", discipline:"Algorithmic Dominance", craft:"Technical and local SEO, paid media, CRO, ORM", tools:"Semrush, Ahrefs, Google Analytics, AI prompt engineering",
+    desc:"Full-stack SEO, schema markup and link building, paid media built for return on investment, and growth across Google, LinkedIn, Meta, TikTok, X, Pinterest, Snapchat, YouTube and Behance — visibility as a discipline, not a hope." }
+];
+
+/* ---------------- Overlay ---------------- */
+const overlay = document.getElementById("overlay");
+const overlayTitle = document.getElementById("overlay-title");
+const overlayDesc = document.getElementById("overlay-desc");
+const overlayMeta = document.getElementById("overlay-meta");
+const overlayPanels = document.getElementById("overlay-panels");
+let lastFocus = null;
+let savedScroll = 0;
+
+function metaRow(label, value) {
+  const row = document.createElement("div");
+  const dt = document.createElement("dt"); dt.textContent = label;
+  const sep = document.createElement("span"); sep.className = "sep"; sep.textContent = "//";
+  const dd = document.createElement("dd"); dd.textContent = value;
+  row.append(dt, sep, dd);
+  return row;
+}
+function buildPanels(caseData, index) {
+  overlayPanels.textContent = "";
+  const variants = ["panel-a", "panel-b", "panel-c"];
+  variants.forEach((variant, p) => {
+    const panel = document.createElement("div");
+    panel.className = "panel " + variant;
+    for (let s = 0; s < 5; s++) {
+      const shard = document.createElement("span");
+      shard.className = "shard";
+      const seed = (index + 1) * 37 + p * 53 + s * 29;
+      const w = 14 + (seed % 26);
+      const h = 34 + ((seed * 7) % 58);
+      const x = (seed * 13) % 82;
+      const rot = ((seed * 11) % 70) - 35;
+      shard.style.cssText =
+        "width:" + w + "%;height:" + h + "%;left:" + x + "%;bottom:" + ((seed * 3) % 18) + "%;" +
+        "transform:rotate(" + rot + "deg);" +
+        "background:linear-gradient(180deg," +
+        (s % 2 ? "rgba(225,6,0,.75)" : "rgba(255,255,255,.28)") +
+        ",rgba(0,0,0,.05));";
+      panel.appendChild(shard);
     }
-    if (!reduced) requestAnimationFrame(draw);
-  })();
-
-  /* ---------- Custom cursor ---------- */
-  var cursor = document.getElementById("cursor"), cx = -100, cy = -100, tx = -100, ty = -100;
-  window.addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
-  (function moveCursor() {
-    cx += (tx - cx) * .18; cy += (ty - cy) * .18;
-    cursor.style.left = cx + "px"; cursor.style.top = cy + "px";
-    requestAnimationFrame(moveCursor);
-  })();
-  document.querySelectorAll("a, button, .card, .panel, .tool-list li").forEach(function (el) {
-    el.addEventListener("pointerenter", function () { cursor.classList.add("grow"); });
-    el.addEventListener("pointerleave", function () { cursor.classList.remove("grow"); });
+    const word = document.createElement("span");
+    word.className = "panel-word";
+    word.textContent = caseData.word;
+    panel.appendChild(word);
+    overlayPanels.appendChild(panel);
   });
+}
+function openCase(index, trigger) {
+  const c = CASES[index];
+  if (!c) return;
+  lastFocus = trigger || document.activeElement;
+  savedScroll = window.scrollY;
+  overlayTitle.textContent = c.title;
+  overlayDesc.textContent = c.desc;
+  overlayMeta.textContent = "";
+  overlayMeta.append(
+    metaRow("Discipline", c.discipline),
+    metaRow("Craft", c.craft),
+    metaRow("Tools", c.tools),
+    metaRow("Region", REGION),
+    metaRow("Contact", CONTACT)
+  );
+  buildPanels(c, index);
+  overlay.hidden = false;
+  document.body.classList.add("overlay-open");
+  overlay.scrollTop = 0;
+  requestAnimationFrame(() => overlay.classList.add("open"));
+  stopStage();
+  const closeBtn = overlay.querySelector(".overlay-close-top");
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
+}
+function closeCase() {
+  overlay.classList.remove("open");
+  document.body.classList.remove("overlay-open");
+  window.scrollTo(0, savedScroll);
+  setTimeout(() => { overlay.hidden = true; }, REDUCED ? 0 : 460);
+  startStage();
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+document.querySelectorAll(".work-row").forEach((btn) => {
+  btn.addEventListener("click", () => openCase(Number(btn.dataset.case), btn));
+});
+overlay.querySelectorAll("[data-close]").forEach((btn) => {
+  btn.addEventListener("click", closeCase);
+});
+document.addEventListener("keydown", (e) => {
+  if (overlay.hidden) return;
+  if (e.key === "Escape") { closeCase(); return; }
+  if (e.key !== "Tab") return;
+  const focusables = Array.from(
+    overlay.querySelectorAll("button, a[href]")
+  ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
-  /* ---------- Reveal on scroll + counters ---------- */
-  function animateCount(el) {
-    var target = +el.dataset.target, t0 = null;
-    function step(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / (reduced ? 1 : 1400));
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in");
-      en.target.querySelectorAll(".count").forEach(animateCount);
-      io.unobserve(en.target);
+/* ---------------- Canvas shard emblem ---------------- */
+const canvas = document.getElementById("stage");
+const ctx = canvas.getContext("2d");
+let W = 0, H = 0, heroCy = 0.44;
+let anchors = [];
+
+const SHARDS = [];
+(function makeShards() {
+  const defs = [
+    [0.00, 1.25, 0.20], [0.72, 0.95, 0.26], [1.38, 1.15, 0.18],
+    [2.05, 0.82, 0.30], [2.78, 1.20, 0.20], [3.50, 0.90, 0.27],
+    [4.22, 1.10, 0.18], [4.95, 0.80, 0.29], [5.62, 1.02, 0.22]
+  ];
+  defs.forEach((d, i) => {
+    SHARDS.push({
+      angle: d[0] - Math.PI / 2, len: d[1], width: d[2],
+      phase: i * 1.37, speed: 0.00022 + (i % 4) * 0.00007,
+      depth: 0.65 + (i % 5) * 0.09
     });
-  }, { threshold: 0.16 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
-  /* ---------- Card tilt ---------- */
-  if (!reduced && window.matchMedia("(hover:hover)").matches) {
-    document.querySelectorAll(".card").forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var rx = ((e.clientY - r.top) / r.height - .5) * -7;
-        var ry = ((e.clientX - r.left) / r.width - .5) * 7;
-        card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-4px)";
-      });
-      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
-    });
-  }
-
-  /* ---------- Scroll: progress, parallax, horizontal showcase ---------- */
-  var progress = document.getElementById("progress"),
-      showcase = document.getElementById("showcase"),
-      strip = document.getElementById("strip"),
-      orbA = document.querySelector(".orb-a"), orbB = document.querySelector(".orb-b"),
-      dragOffset = 0, ticking = false;
-  function onScroll() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
-    if (!reduced) {
-      orbA.style.transform = "translateY(" + window.scrollY * .12 + "px)";
-      orbB.style.transform = "translateY(" + window.scrollY * -.08 + "px)";
-      var r = showcase.getBoundingClientRect();
-      var total = showcase.offsetHeight - window.innerHeight;
-      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      var travel = Math.max(0, strip.scrollWidth - window.innerWidth);
-      var x = Math.min(travel, Math.max(0, p * travel + dragOffset));
-      strip.style.transform = "translateX(" + (-x) + "px)";
-    }
-    ticking = false;
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  window.addEventListener("resize", onScroll);
-  onScroll();
-
-  /* Drag the strip (adds to scroll-driven position) */
-  var dragging = false, dragStartX = 0, dragStartOffset = 0;
-  strip.addEventListener("pointerdown", function (e) {
-    dragging = true; dragStartX = e.clientX; dragStartOffset = dragOffset;
-    strip.setPointerCapture(e.pointerId);
-  });
-  strip.addEventListener("pointermove", function (e) {
-    if (!dragging) return;
-    dragOffset = dragStartOffset - (e.clientX - dragStartX);
-    onScroll();
-  });
-  ["pointerup", "pointercancel"].forEach(function (ev) {
-    strip.addEventListener(ev, function () { dragging = false; });
   });
 })();
+
+function measure() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const name = document.querySelector(".name");
+  if (name) {
+    const r = name.getBoundingClientRect();
+    const topAtZero = r.top + window.scrollY;
+    heroCy = clamp((topAtZero + r.height * 0.82) / H, 0.3, 0.62);
+  }
+  const top = (id) => {
+    const el = document.getElementById(id);
+    return el ? el.offsetTop : document.body.scrollHeight;
+  };
+  anchors = [
+    { y: 0,                        scale: 1.0,  alpha: 1.00, cy: heroCy, spread: 1.0 },
+    { y: H * 0.85,                 scale: 7.6,  alpha: 0.92, cy: 0.50,   spread: 2.4 },
+    { y: top("work") - H * 0.35,   scale: 3.1,  alpha: 0.40, cy: 0.48,   spread: 1.7 },
+    { y: top("capabilities") - H * 0.45, scale: 1.45, alpha: 0.66, cy: 0.50, spread: 1.25 },
+    { y: top("about") - H * 0.40,  scale: 0.85, alpha: 0.13, cy: 0.50,   spread: 1.0 },
+    { y: top("socials") - H * 0.50, scale: 0.70, alpha: 0.07, cy: 0.50,  spread: 1.0 }
+  ];
+}
+function targetState(scrollY) {
+  if (!anchors.length) return { scale: 1, alpha: 1, cy: heroCy, spread: 1 };
+  if (scrollY <= anchors[0].y) return anchors[0];
+  for (let i = 1; i < anchors.length; i++) {
+    if (scrollY <= anchors[i].y) {
+      const a = anchors[i - 1], b = anchors[i];
+      const t = clamp((scrollY - a.y) / Math.max(1, b.y - a.y), 0, 1);
+      const e = t * t * (3 - 2 * t);
+      return {
+        scale: lerp(a.scale, b.scale, e),
+        alpha: lerp(a.alpha, b.alpha, e),
+        cy: lerp(a.cy, b.cy, e),
+        spread: lerp(a.spread, b.spread, e)
+      };
+    }
+  }
+  return anchors[anchors.length - 1];
+}
+
+const state = { scale: 1, alpha: 1, cy: 0.44, spread: 1 };
+let heroFade = 0;
+let pointerX = 0, pointerY = 0, easedX = 0, easedY = 0;
+let rotation = 0;
+let rafId = null;
+let running = false;
+
+window.addEventListener("pointermove", (e) => {
+  pointerX = (e.clientX / Math.max(1, W)) * 2 - 1;
+  pointerY = (e.clientY / Math.max(1, H)) * 2 - 1;
+}, { passive: true });
+window.addEventListener("resize", measure);
+
+function draw(now) {
+  const scrollY = window.scrollY;
+  const target = targetState(scrollY);
+  const fadeTarget = clamp(scrollY / (H * 0.75), 0, 1);
+
+  if (REDUCED) {
+    state.scale = 1; state.spread = 1; state.cy = heroCy;
+    state.alpha = target.alpha;
+    heroFade = fadeTarget;
+  } else {
+    const k = 0.062;
+    state.scale = lerp(state.scale, target.scale, k);
+    state.alpha = lerp(state.alpha, target.alpha, k);
+    state.cy = lerp(state.cy, target.cy, k);
+    state.spread = lerp(state.spread, target.spread, k);
+    heroFade = lerp(heroFade, fadeTarget, 0.085);
+    rotation += 0.0016;
+    easedX = lerp(easedX, pointerX, 0.045);
+    easedY = lerp(easedY, pointerY, 0.045);
+  }
+  document.documentElement.style.setProperty("--hero-fade", heroFade.toFixed(4));
+
+  ctx.clearRect(0, 0, W, H);
+  if (state.alpha <= 0.004) return;
+
+  const baseR = Math.min(W, H) * 0.19;
+  const R = baseR * state.scale;
+  const cx = W / 2 + easedX * 18;
+  const cy = H * state.cy + easedY * 14;
+
+  /* red halo */
+  const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.55);
+  halo.addColorStop(0, "rgba(225,6,0," + (0.20 * state.alpha).toFixed(3) + ")");
+  halo.addColorStop(0.55, "rgba(120,0,0," + (0.08 * state.alpha).toFixed(3) + ")");
+  halo.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = halo;
+  ctx.fillRect(cx - R * 1.6, cy - R * 1.6, R * 3.2, R * 3.2);
+
+  const tumble = REDUCED ? 0 : Math.sin(now * 0.00028) * 0.06;
+  SHARDS.forEach((s) => {
+    const drift = REDUCED ? 0.5 : (Math.sin(now * s.speed + s.phase) * 0.5 + 0.5);
+    const ang = s.angle + rotation + tumble +
+      (REDUCED ? 0 : Math.sin(now * 0.0004 + s.phase) * 0.045);
+    const inner = R * (0.10 + 0.20 * state.spread * drift) * s.depth;
+    const tipDist = inner + R * s.len * s.depth;
+    const halfW = R * s.width * s.depth;
+    const ux = Math.cos(ang), uy = Math.sin(ang);
+    const px = -uy, py = ux;
+    const tipX = cx + ux * tipDist, tipY = cy + uy * tipDist;
+    const baseX = cx + ux * inner, baseY = cy + uy * inner;
+    const leftX = baseX + px * halfW, leftY = baseY + py * halfW;
+    const rightX = baseX - px * halfW, rightY = baseY - py * halfW;
+    const ridgeDist = inner + (tipDist - inner) * 0.42;
+    const ridgeX = cx + ux * ridgeDist + px * halfW * 0.18;
+    const ridgeY = cy + uy * ridgeDist + py * halfW * 0.18;
+    const a = state.alpha * (0.55 + s.depth * 0.45);
+
+    /* left facet — smoked glass */
+    let g = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
+    g.addColorStop(0, "rgba(10,10,12," + a.toFixed(3) + ")");
+    g.addColorStop(0.6, "rgba(46,4,6," + a.toFixed(3) + ")");
+    g.addColorStop(1, "rgba(225,6,0," + (a * 0.55).toFixed(3) + ")");
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipY); ctx.lineTo(leftX, leftY); ctx.lineTo(ridgeX, ridgeY);
+    ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+
+    /* right facet — red iridescence */
+    g = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
+    g.addColorStop(0, "rgba(60,0,2," + a.toFixed(3) + ")");
+    g.addColorStop(0.55, "rgba(150,3,6," + a.toFixed(3) + ")");
+    g.addColorStop(1, "rgba(255,64,48," + (a * 0.7).toFixed(3) + ")");
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipY); ctx.lineTo(ridgeX, ridgeY); ctx.lineTo(rightX, rightY);
+    ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+
+    /* white-hot edges */
+    ctx.beginPath();
+    ctx.moveTo(leftX, leftY); ctx.lineTo(tipX, tipY); ctx.lineTo(rightX, rightY);
+    ctx.strokeStyle = "rgba(255,255,255," + (a * 0.55).toFixed(3) + ")";
+    ctx.lineWidth = clamp(R * 0.006, 0.6, 2.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(ridgeX, ridgeY); ctx.lineTo(tipX, tipY);
+    ctx.strokeStyle = "rgba(255,220,214," + (a * 0.4).toFixed(3) + ")";
+    ctx.stroke();
+  });
+
+  /* faint red vignette as shards recede */
+  if (state.alpha < 0.35) {
+    const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+    v.addColorStop(0, "rgba(0,0,0,0)");
+    v.addColorStop(1, "rgba(90,0,0," + ((0.35 - state.alpha) * 0.55).toFixed(3) + ")");
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+function loop(now) {
+  if (!running) return;
+  draw(now || 0);
+  rafId = requestAnimationFrame(loop);
+}
+function startStage() {
+  if (running || document.hidden) return;
+  running = true;
+  rafId = requestAnimationFrame(loop);
+}
+function stopStage() {
+  running = false;
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = null;
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopStage();
+  else if (overlay.hidden) startStage();
+});
+
+measure();
+state.cy = heroCy;
+startStage();

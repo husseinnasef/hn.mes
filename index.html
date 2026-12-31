@@ -1,140 +1,97 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Hussein Nasef — Creative Content Creator, Writer, Designer, Editor, Voice Actor and Translator. Egypt, Gulf (GCC) and MENA.">
-<meta name="theme-color" content="#000000">
-<title>HUSSEIN NASEF — Architecting Vision</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUSSEIN NASEF — Creative Content Creator, Writer, Designer, Editor</title>
+<meta name="description" content="Hussein Nasef — Creative Content Creator, Writer, Designer, Editor, Voice Actor and Translator across Egypt, the Gulf and MENA. Architecting Vision. Engineering Mastery. Commanding the Digital Cosmos.">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='900' fill='%23e10600' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<canvas id="stage" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div class="orb orb-a" aria-hidden="true"></div>
-<div class="orb orb-b" aria-hidden="true"></div>
-<div id="progress" aria-hidden="true"></div>
-<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+<body id="top">
 
-<div id="preloader" role="status" aria-label="Loading">
-  <div class="pre-inner">
-    <p class="pre-kicker">PORTFOLIO / EGYPT — GCC — MENA</p>
-    <p class="pre-name"><span>HUSSEIN</span><span>NASEF</span></p>
-    <div class="pre-bar"><i id="preFill"></i></div>
-    <p class="pre-meta"><span>ARCHITECTING VISION</span><strong id="prePct">0%</strong></p>
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="spinner"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero-wrap" aria-label="Introduction">
+    <div class="hero-stage">
+      <h1 class="name" aria-label="Hussein Nasef">
+        <span class="name-line">HUSSEIN</span>
+        <span class="name-line">NASEF</span>
+      </h1>
+      <p class="bio">
+        <strong>Creative Content Creator, Writer, Designer, Editor, Voice Actor</strong>
+        and <strong>Translator</strong> crafting <u>narrative, branding and SEO</u>
+        across <strong>Egypt, the Gulf and MENA</strong> — architecting vision,
+        engineering mastery, commanding the digital cosmos.
+      </p>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="work" id="work" aria-labelledby="work-heading">
+    <h2 class="display-heading" id="work-heading">SELECTED<br>WORK</h2>
+    <ul class="work-list">
+      <li><button type="button" class="work-row" data-case="0"><strong>Feature Films &amp; Drama</strong><span class="sep"> // </span><span class="tag">Scriptwriting</span></button></li>
+      <li><button type="button" class="work-row" data-case="1"><strong>Novels &amp; Short Stories</strong><span class="sep"> // </span><span class="tag">Narrative</span></button></li>
+      <li><button type="button" class="work-row" data-case="2"><strong>Ads &amp; TV Commercials</strong><span class="sep"> // </span><span class="tag">Copywriting</span></button></li>
+      <li><button type="button" class="work-row" data-case="3"><strong>Reels, TikTok &amp; YouTube</strong><span class="sep"> // </span><span class="tag">Viral Scripts</span></button></li>
+      <li><button type="button" class="work-row" data-case="4"><strong>Poetry &amp; Songwriting</strong><span class="sep"> // </span><span class="tag">The Poetic Pulse</span></button></li>
+      <li><button type="button" class="work-row" data-case="5"><strong>Brand Identity Systems</strong><span class="sep"> // </span><span class="tag">Naming &amp; Taglines</span></button></li>
+      <li><button type="button" class="work-row" data-case="6"><strong>Logo Architecture</strong><span class="sep"> // </span><span class="tag">Minimalist, 3D, Vector</span></button></li>
+      <li><button type="button" class="work-row" data-case="7"><strong>Billboards &amp; Packaging</strong><span class="sep"> // </span><span class="tag">Visual Authority</span></button></li>
+      <li><button type="button" class="work-row" data-case="8"><strong>Oil, Watercolor &amp; Graphite</strong><span class="sep"> // </span><span class="tag">Fine Art</span></button></li>
+      <li><button type="button" class="work-row" data-case="9"><strong>Clay &amp; Ceramic Sculpture</strong><span class="sep"> // </span><span class="tag">Handcrafted</span></button></li>
+      <li><button type="button" class="work-row" data-case="10"><strong>Photography &amp; Color Grading</strong><span class="sep"> // </span><span class="tag">Cinematic Lens</span></button></li>
+      <li><button type="button" class="work-row" data-case="11"><strong>Video Editing &amp; 3D Motion</strong><span class="sep"> // </span><span class="tag">Post-Production</span></button></li>
+      <li><button type="button" class="work-row" data-case="12"><strong>SEO &amp; Paid Media</strong><span class="sep"> // </span><span class="tag">Algorithmic Growth</span></button></li>
+    </ul>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="capabilities" id="capabilities" aria-label="Capabilities">
+    <h2 class="capabilities-headline">WRITING, DESIGN, EDITING, VOICE ACTING, TRANSLATION, BRANDING, SEO, FINE ART, FILM</h2>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-label="About Hussein Nasef">
+    <p><strong>Hussein AbdelFattah AbdelAleem Nasef</strong> is a creative architect and global narrative strategist working across <strong>Egypt, the Gulf (GCC) and the MENA region</strong>. Architecting Vision. Engineering Mastery. Commanding the Digital Cosmos.</p>
+    <p>His storytelling spans <strong>feature films, drama series and plays</strong>, novels and short stories, high-conversion advertising copy, viral scripts for Reels, TikTok and YouTube, and classical poetry and songwriting — every syllable carrying authority.</p>
+    <p>His visual authority is built through <strong>holistic branding</strong>: identity systems, naming and taglines, minimalist, 3D and vector logo architecture, digital and print design, packaging, and large-format billboards and signage.</p>
+    <p>His analog artistry keeps the soul in the hand — <strong>oil painting, watercolors and graphite illustration</strong>, hand-molded ceramic and clay sculpture, and crafted medals and brand tokens.</p>
+    <p>Through the cinematic lens he shoots <strong>architecture, nature and wildlife</strong>, and finishes motion with video editing, cinematic color grading and 3D motion graphics — then engineers growth with <strong>full-stack SEO, paid media and multi-platform strategy</strong>.</p>
+    <p>Trusted by <strong>100+ brands</strong> managing digital ecosystems reaching <strong>millions globally</strong>. Vision is a blueprint; reality is the craft. Start a project: <a class="inline-link" href="tel:+201270193544"><strong>+201270193544</strong></a> or <a class="inline-link" href="https://about.me/husseinnasef" target="_blank" rel="noopener">about.me/husseinnasef</a>.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="socials">
+    <h2 class="display-heading">SOCIALS</h2>
+    <nav class="socials-row" aria-label="Social links">
+      <a href="https://about.me/husseinnasef" target="_blank" rel="noopener">ABOUT.ME</a>
+      <a href="tel:+201270193544">CALL ME</a>
+      <a href="#top">BACK TO TOP</a>
+    </nav>
+  </footer>
+</main>
+
+<!-- CASE OVERLAY -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
+  <button type="button" class="overlay-close overlay-close-top" data-close>CLOSE</button>
+  <div class="overlay-inner">
+    <h2 class="overlay-title" id="overlay-title"></h2>
+    <p class="overlay-desc" id="overlay-desc"></p>
+    <dl class="overlay-meta" id="overlay-meta"></dl>
+    <a class="overlay-cta" href="tel:+201270193544">START A PROJECT &#8599;</a>
+    <div class="overlay-panels" id="overlay-panels" aria-hidden="true"></div>
+    <button type="button" class="overlay-close overlay-close-bottom" data-close>CLOSE</button>
   </div>
 </div>
 
-<header class="nav">
-  <a class="brand" href="#top" aria-label="Hussein Nasef, home">HN<span>.</span></a>
-  <nav aria-label="Primary">
-    <a href="#about">About</a><a href="#work">Disciplines</a><a href="#showcase">Showcase</a><a href="#tools">Tools</a><a href="#contact">Contact</a>
-  </nav>
-  <a class="nav-cta" href="tel:+201270193544">+20 127 019 3544</a>
-</header>
-
-<main id="main">
-<section class="hero" id="top">
-  <p class="eyebrow reveal">Creative Content Creator / Writer — Designer — Editor — Voice Actor — Translator</p>
-  <h1 aria-label="Hussein Nasef">
-    <span class="line"><span class="word">HUSSEIN</span></span>
-    <span class="line outline"><span class="word">NASEF</span><span class="dot">.</span></span>
-  </h1>
-  <div class="hero-grid">
-    <p class="tagline reveal">Architecting Vision.<br>Engineering Mastery.<br><em>Commanding the Digital Cosmos.</em></p>
-    <div class="hero-side reveal">
-      <p>Narrative strategy, visual identity, cinematic craft and AI-driven growth — built for brands across Egypt, the Gulf (GCC) and MENA.</p>
-      <div class="hero-actions">
-        <a class="btn btn-red" href="#work">Explore the work ↓</a>
-        <a class="btn btn-ghost" href="https://about.me/husseinnasef" target="_blank" rel="noopener">about.me/husseinnasef ↗</a>
-      </div>
-    </div>
-  </div>
-  <p class="scroll-hint" aria-hidden="true">SCROLL — THE STAGE MOVES WITH YOU</p>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="marquee-track">
-  <span>WRITER ✦ DESIGNER ✦ EDITOR ✦ VOICE ACTOR ✦ TRANSLATOR ✦ SEO STRATEGIST ✦&nbsp;</span>
-  <span>WRITER ✦ DESIGNER ✦ EDITOR ✦ VOICE ACTOR ✦ TRANSLATOR ✦ SEO STRATEGIST ✦&nbsp;</span>
-</div></div>
-
-<section class="section manifesto" id="about">
-  <p class="section-label reveal">01 / MANIFESTO</p>
-  <h2 class="reveal">Vision is a <span>blueprint;</span><br>reality is the craft.</h2>
-  <div class="two-col">
-    <p class="lead reveal">I am <strong>Hussein AbdelFattah AbdelAleem Nasef</strong> — a multidisciplinary creator working where story, image, sound and search collide.</p>
-    <p class="reveal">From a script's first line to a brand's final pixel, I build complete digital ecosystems: narratives people remember, identities people recognize, and growth systems that reach millions. Trusted by <strong>100+ brands</strong> across Egypt, the Gulf and MENA.</p>
-  </div>
-  <div class="stats">
-    <div class="stat reveal"><strong><span class="count" data-target="100">0</span>+</strong><span>Brands trusted</span></div>
-    <div class="stat reveal"><strong><span class="count" data-target="5">0</span></strong><span>Core disciplines</span></div>
-    <div class="stat reveal"><strong>MILLIONS</strong><span>Reached by digital ecosystems</span></div>
-    <div class="stat reveal"><strong>3</strong><span>Regions — Egypt / GCC / MENA</span></div>
-  </div>
-</section>
-
-<section class="section" id="work">
-  <p class="section-label reveal">02 / DISCIPLINES</p>
-  <h2 class="reveal">Five crafts.<br><span>One signature.</span></h2>
-  <div class="cards">
-    <article class="card reveal" tabindex="0"><p class="card-no">01</p><h3>Narrative<br>Engineering</h3><p>Stories engineered to hold attention — and never let go.</p><ul><li>Film, drama &amp; play scriptwriting</li><li>Novels &amp; short stories</li><li>Advertising &amp; TV copywriting</li><li>Ghostwriting</li><li>Reels / TikTok / YouTube scripts</li><li>Poetry &amp; songwriting</li></ul></article>
-    <article class="card reveal" tabindex="0"><p class="card-no">02</p><h3>Visual<br>Authority</h3><p>Identities with presence. Systems with discipline.</p><ul><li>Identity systems &amp; brand guidelines</li><li>Naming &amp; taglines</li><li>Minimalist, 3D &amp; vector logos</li><li>Digital &amp; print design</li><li>Packaging</li><li>Billboards &amp; signage</li></ul></article>
-    <article class="card reveal" tabindex="0"><p class="card-no">03</p><h3>Analog<br>Artistry</h3><p>The hand remembers what the screen forgets.</p><ul><li>Oil painting</li><li>Watercolor</li><li>Graphite &amp; wood illustration</li><li>Ceramic &amp; clay sculpture</li><li>Medals &amp; collectibles</li></ul></article>
-    <article class="card reveal" tabindex="0"><p class="card-no">04</p><h3>Cinematic<br>Lens</h3><p>Frames, rhythm and color — directed end to end.</p><ul><li>Photography — architecture, nature, wildlife</li><li>Video editing</li><li>Color grading</li><li>3D motion graphics</li><li>Storyboarding &amp; creative direction</li></ul></article>
-    <article class="card card-wide reveal" tabindex="0"><p class="card-no">05</p><h3>Algorithmic<br>Dominance</h3><p>SEO &amp; growth systems that turn visibility into revenue.</p><ul><li>Technical &amp; local SEO, schema, link building</li><li>Google · LinkedIn · Meta · TikTok · X · Pinterest · Snapchat · YouTube · Behance</li><li>Paid media &amp; CRO</li><li>Online reputation management &amp; consulting</li><li>AI-driven SEO &amp; prompt engineering</li></ul></article>
-  </div>
-</section>
-
-<section class="showcase" id="showcase" aria-label="Showcase">
-  <div class="show-sticky">
-    <div class="show-head"><p class="section-label">03 / SHOWCASE</p><h2>Keep scrolling —<br><span>the reel moves sideways.</span></h2></div>
-    <div class="strip" id="strip">
-      <article class="panel p1"><span>SCRIPT</span><h3>Stories that<br>command rooms</h3><p>Film · Drama · Short-form</p></article>
-      <article class="panel p2"><span>BRAND</span><h3>Identities<br>with authority</h3><p>Logo · System · Guidelines</p></article>
-      <article class="panel p3"><span>CANVAS</span><h3>Analog soul,<br>digital stage</h3><p>Oil · Watercolor · Sculpture</p></article>
-      <article class="panel p4"><span>FILM</span><h3>Cut. Grade.<br>Captivate.</h3><p>Edit · Motion · Direction</p></article>
-      <article class="panel p5"><span>GROWTH</span><h3>Found first.<br>Chosen always.</h3><p>SEO · Paid · Reputation</p></article>
-      <article class="panel p6"><span>VOICE</span><h3>A voice that<br>carries the brand</h3><p>Voice acting · Translation</p></article>
-    </div>
-    <p class="drag-hint">Drag the strip, or keep scrolling ↓</p>
-  </div>
-</section>
-
-<section class="section tools" id="tools">
-  <p class="section-label reveal">04 / ARSENAL</p>
-  <h2 class="reveal">Tools of<br><span>the trade.</span></h2>
-  <ul class="tool-list reveal">
-    <li>Adobe Premiere Pro</li><li>After Effects</li><li>Photoshop</li><li>Illustrator</li><li>Cinema 4D</li><li>DaVinci Resolve</li><li>Semrush</li><li>Ahrefs</li><li>Google Analytics</li><li>AI Prompt Engineering</li>
-  </ul>
-  <div class="process">
-    <div class="reveal"><strong>01 — Vision</strong><p>Define the story, audience and the feeling the brand must leave behind.</p></div>
-    <div class="reveal"><strong>02 — Craft</strong><p>Write it, design it, shoot it, cut it — every discipline pulling one direction.</p></div>
-    <div class="reveal"><strong>03 — Command</strong><p>Launch, rank, amplify and measure until the market can't look away.</p></div>
-  </div>
-</section>
-
-<div class="marquee marquee-red" aria-hidden="true"><div class="marquee-track reverse">
-  <span>LET'S BRIDGE THE GAP ✦ LET'S BRIDGE THE GAP ✦ LET'S BRIDGE THE GAP ✦&nbsp;</span>
-  <span>LET'S BRIDGE THE GAP ✦ LET'S BRIDGE THE GAP ✦ LET'S BRIDGE THE GAP ✦&nbsp;</span>
-</div></div>
-
-<footer class="section contact" id="contact">
-  <p class="section-label reveal">05 / CONTACT</p>
-  <h2 class="giant reveal">LET'S<br><span>BRIDGE</span><br>THE GAP.</h2>
-  <div class="contact-grid reveal">
-    <div><p class="muted">Call / WhatsApp</p><a class="big-link" href="tel:+201270193544">+201270193544</a></div>
-    <div><p class="muted">Profile</p><a class="big-link" href="https://about.me/husseinnasef" target="_blank" rel="noopener">about.me/husseinnasef ↗</a></div>
-    <div><p class="muted">Based in / working across</p><p class="big-link static">Egypt · Gulf (GCC) · MENA</p></div>
-  </div>
-  <div class="foot-bar">
-    <span>© <span id="year"></span> HUSSEIN NASEF</span>
-    <span>Hussein AbdelFattah AbdelAleem Nasef</span>
-    <a href="#top">Back to top ↑</a>
-  </div>
-</footer>
-</main>
 <script src="script.js"></script>
 </body>
 </html>
